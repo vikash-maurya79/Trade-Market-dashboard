@@ -37,7 +37,7 @@ function Dashboard() {
             })
         }
         runner();
-    }, [])
+    }, [isLoggedIn])
 
     return (
         <>

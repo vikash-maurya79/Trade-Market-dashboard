@@ -13,6 +13,7 @@ export const StockContextProvider = ({ children }) => {
     let [allHoldings, setHoldings] = useState([]);
     let [error, setError] = useState();
 
+
     let navigate = useNavigate();
 
 
@@ -28,7 +29,6 @@ export const StockContextProvider = ({ children }) => {
     async function sellHandler(stock, setStock) {
         if (quantity > stock.qty) {
             setError('Order canceled !');
-            console.log('in case of greater route hitten');
         }
         else {
 
@@ -40,6 +40,7 @@ export const StockContextProvider = ({ children }) => {
                 withCredentials: true
             }).then((res) => {
                 setStock(null);
+
             }).catch((err) => {
                 if (err.response.status === 401) {
                     navigate('/login');

@@ -15,9 +15,8 @@ function StockPage() {
                 let res = await axios.get(`http://localhost:3001/view-stock/stock/${id}/api`
                     , { withCredentials: true }
                 );
-
                 setStock(res.data.data);
-
+                
             } catch (error) {
 
                 if (error.response.status === 404 || error.response.status === 500) {

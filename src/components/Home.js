@@ -14,6 +14,7 @@ import { ProtectRoute } from "./Protect/Protect.js";
 import { AuthContextProvider } from "./AuthContext.js";
 import { StockContextProvider } from "./Context/StockContext.js";
 import { UserContextProvider } from "./Context/UserContext.js";
+import { AccountContextProvider } from "./Context/AccountContext.js";
 
 function Home() {
 
@@ -22,29 +23,32 @@ function Home() {
       <AuthContextProvider>
         <StockContextProvider>
           <UserContextProvider>
-            <TopBar />
-            <div className="main-page">
-              <Dashboard />
+            <AccountContextProvider>
 
-              <Routes>
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignupPage />} />
+              <TopBar />
+              <div className="main-page">
+                <Dashboard />
+                <Routes>
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/signup" element={<SignupPage />} />
 
-                <Route element={<ProtectRoute />}>
-                  <Route path="/" element={<DashboardDataPage />} />
-                  <Route path="/holdings" element={<HoldingsPage />} />
-                  <Route path="/positions" element={<PositionsPage />} />
-                  <Route path="/orders" element={<OrdersPage />} />
-                  <Route path="/dashboard" element={<DashboardDataPage />} />
-                  <Route path="/view-stock/:id" element={<StockPage />} />
-                  <Route path="/profile" element={<UserProfilePage />} />
-                  <Route path="/login" element={<Navigate to="/" />} />
-                  <Route path="/signup" element={<Navigate to="/" />} />
-                </Route>
-                <Route path='*' element={<NotFound />} />
-              </Routes>
+                  <Route element={<ProtectRoute />}>
+                    <Route path="/" element={<DashboardDataPage />} />
+                    <Route path="/holdings" element={<HoldingsPage />} />
+                    <Route path="/positions" element={<PositionsPage />} />
+                    <Route path="/orders" element={<OrdersPage />} />
+                    <Route path="/dashboard" element={<DashboardDataPage />} />
+                    <Route path="/view-stock/:id" element={<StockPage />} />
+                    <Route path="/profile" element={<UserProfilePage />} />
+                    <Route path="/login" element={<Navigate to="/" />} />
+                    <Route path="/signup" element={<Navigate to="/" />} />
+                  </Route>
+                  <Route path='*' element={<NotFound />} />
+                </Routes>
 
-            </div >
+
+              </div >
+            </AccountContextProvider>
           </UserContextProvider>
         </StockContextProvider>
       </AuthContextProvider>

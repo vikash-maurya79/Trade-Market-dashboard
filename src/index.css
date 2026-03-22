@@ -276,6 +276,21 @@ code {
   width: 100%;
 }
 
+.profile-page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+
 
 
 
@@ -302,12 +317,14 @@ code {
   .navbarlinks {
     display: none;
   }
- .nifty{
-  display: none;
- }
- .company_logo{
-  margin-left: 20px;
- }
+
+  .nifty {
+    display: none;
+  }
+
+  .company_logo {
+    margin-left: 20px;
+  }
 
   .nifty {
     width: 45%;
